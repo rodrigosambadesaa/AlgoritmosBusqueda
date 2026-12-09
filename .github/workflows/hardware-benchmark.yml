@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   benchmark:
-    name: \${{ matrix.profile }}
+    name: ${{ matrix.profile }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -23,8 +23,8 @@ jobs:
           - profile: legacy-2013-14-emulated
             cpu_limit: 35
     env:
-      PROFILE: \${{ matrix.profile }}
-      CPU_LIMIT: \${{ matrix.cpu_limit }}
+      PROFILE: ${{ matrix.profile }}
+      CPU_LIMIT: ${{ matrix.cpu_limit }}
       RUNS: 3
     steps:
       - name: Checkout
@@ -50,19 +50,19 @@ jobs:
       - name: Publish job summary
         run: |
           {
-            echo "## \${PROFILE}"
+            echo "## ${PROFILE}"
             echo
-            echo '\`\`\`text'
-            cat "results/ci-benchmark/\${PROFILE}_environment.txt"
-            echo '\`\`\`'
+            echo '```text'
+            cat "results/ci-benchmark/${PROFILE}_environment.txt"
+            echo '```'
             echo
             echo "| Repetición | Tiempo (s) |"
             echo "|---:|---:|"
-            tail -n +2 "results/ci-benchmark/\${PROFILE}_times.csv" | awk -F, '{printf "| %s | %s |\\n", $2, $3}'
-          } >> "\${GITHUB_STEP_SUMMARY}"
+            tail -n +2 "results/ci-benchmark/${PROFILE}_times.csv" | awk -F, '{printf "| %s | %s |\\n", $2, $3}'
+          } >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Upload benchmark artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: benchmark-\${{ matrix.profile }}
+          name: benchmark-${{ matrix.profile }}
           path: results/ci-benchmark/
